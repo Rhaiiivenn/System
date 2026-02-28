@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="authContainer" class="auth-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label>Username
+        <input type="text" id="loginUser" required />
+      </label>
+      <label>Password
+        <input type="password" id="loginPass" required />
+      </label>
+      <div class="buttons">
+        <button type="submit" id="loginBtn">Login</button>
+        <button type="button" id="showRegisterBtn">Register</button>
+      </div>
+    </form>
+
+    <form id="registerForm" class="hidden">
+      <h2>Register</h2>
+      <label>Username
+        <input type="text" id="regUser" required />
+      </label>
+      <label>Password
+        <input type="password" id="regPass" required />
+      </label>
+      <label>Confirm Password
+        <input type="password" id="regPass2" required />
+      </label>
+      <div class="buttons">
+        <button type="button" id="registerBtn">Create Account</button>
+        <button type="button" id="showLoginBtn">Back to Login</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+  <div class="container">
+    <div class="app-header">
+      <h1>Student Management System</h1>
+      <div class="auth-info">
+        <span id="welcome"></span>
+        <button id="logoutBtn" class="hidden">Logout</button>
+      </div>
+    </div>
+
+    <section class="form-section">
+      <h2>Add / Update Student</h2>
+      <form id="studentForm">
+        <label>Student ID
+          <input type="text" id="studentId" placeholder="Enter Student ID" required/>
+        </label>
+        <label>Full Name
+          <input type="text" id="fullName" placeholder="Enter Full Name" required/>
+        </label>
+        <label>Course
+          <input type="text" id="course" placeholder="Enter Course" required/>
+        </label>
+        <label>Year Level
+          <select id="yearLevel">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+        <label>Age
+          <input type="number" id="age" placeholder="Enter Age"required />
+        </label>
+
+        <div class="buttons">
+          <button type="submit" id="addBtn">Add Student</button>
+          <button type="button" id="updateBtn" class="hidden">Update Student</button>
+          <button type="button" id="resetBtn">Reset</button>
+          <button type="button" id="exitBtn">Exit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="search-section">
+      <h2>Search / Display</h2>
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search by ID or name" />
+        <button id="searchBtn">Search</button>
+        <button id="showAllBtn">Show All</button>
+      </div>
+      <div class="table-wrap">
+        <table id="studentsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Full Name</th>
+              <th>Course</th>
+              <th>Year</th>
+              <th>Age</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div id="message" class="message hidden"></div>
+  </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
